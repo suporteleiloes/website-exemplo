@@ -23,7 +23,7 @@ export default function HabilitacaoBtn({ leilaoId, logado }: { leilaoId: number;
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { setEstado('erro'); setMsg(d?.message || `Erro (HTTP ${r.status}).`); return; }
-      if (d?.status === true) { setEstado('ok'); setMsg('Você está habilitado!'); }
+      if (Number(d?.status) === 1) { setEstado('ok'); setMsg('Você está habilitado!'); }
       else { setEstado('analise'); setMsg('Habilitação enviada — em análise.'); }
     } catch { setEstado('erro'); setMsg('Erro de rede.'); }
   }
